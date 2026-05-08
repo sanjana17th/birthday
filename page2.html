@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>azhaaagieyy 💖</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;}
+
+body{
+min-height:100vh;
+background:linear-gradient(135deg,#ffe6eb,#fff5f7);
+display:flex;
+align-items:center;
+justify-content:center;
+padding:16px;
+overflow:hidden;
+}
+
+/* 💎 card */
+.card{
+width:100%;
+max-width:420px;
+background:white;
+border-radius:24px;
+padding:24px;
+text-align:center;
+box-shadow:0 10px 40px rgba(255,105,135,0.25);
+}
+
+/* title */
+h1{
+color:#ff4d6d;
+margin-bottom:15px;
+font-size:1.5rem;
+}
+
+/* 💌 reason box */
+.reason-box{
+background:#fff0f5;
+padding:18px;
+border-radius:16px;
+min-height:100px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:1rem;
+color:#444;
+margin-bottom:15px;
+transition:0.3s;
+}
+
+/* button */
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:18px;
+background:linear-gradient(45deg,#ff4d6d,#ff758f);
+color:white;
+font-size:1rem;
+cursor:pointer;
+box-shadow:0 6px 20px rgba(255,77,109,0.4);
+}
+
+/* ❤️ floating hearts */
+.heart{
+position:fixed;
+bottom:-10px;
+animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);}
+100%{transform:translateY(-100vh);}
+}
+
+/* 🎁 ending */
+.ending{
+margin-top:20px;
+opacity:0;
+}
+
+.ending img{
+width:120px;
+margin-bottom:10px;
+}
+
+.ending-text{
+color:#ff4d6d;
+font-size:1.2rem;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>unkitta puducha visiyangal😋</h1>
+
+<div class="reason-box" id="reasonBox">
+keela thodu soldraan
+</div>
+
+<button onclick="showReason()">HERE 👉👈</button>
+
+<div class="ending" id="ending">
+<img src="muaah.png">
+<div class="ending-text"></div>
+</div>
+
+</div>
+
+<script>
+const reasons = [
+"BOOOOBSSSS OFC 😋😋😊💋💋",
+"YOUR SOOO PRETTYYYYY DII 😭😭😋",
+"VERYYY UNDERSTANDBLE GF (I GUESS😆🥰)",
+"MYY SMART VERY BRILLIANT LADYY IAM SO PROUD OF YOUUU😭😋",
+"THAAT STRUCTURE DYUMM😭YOU'RE SO HOT DIIIIII MYYY HOT BIACHHHH",
+"semma azhagu dii neeyuu rombaa brillant smart everyyything i dont have words to compliment youu enough moreover youre my 10 out 10 GF😭😭😋😋💋💋💕💕",
+"i love everything about youuuu sanjanaaaaa😭💕",
+];
+
+let index = 0;
+
+function showReason() {
+  const box = document.getElementById("reasonBox");
+
+  if (index < reasons.length) {
+    // fade out
+    box.style.opacity = 0;
+
+    setTimeout(() => {
+      box.innerText = reasons[index];
+      box.style.opacity = 1; // fade in
+    }, 300);
+
+    index++;
+  } else {
+    showEnding();
+
+    setTimeout(() => {
+      // smooth fade page
+      document.body.style.transition = "opacity 1s";
+      document.body.style.opacity = "0";
+
+      setTimeout(() => {
+        window.location.href = "last.html";
+      }, 1000);
+    }, 3000);
+  }
+}
+
+function showEnding() {
+  const end = document.getElementById("ending");
+  end.style.transition = "opacity 1s, transform 1s";
+  end.style.opacity = "1";
+  end.style.transform = "translateY(-10px)";
+}
+
+// ❤️ floating hearts
+function createHeart() {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "💖";
+  h.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(h);
+
+  setTimeout(() => h.remove(), 6000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sanjana pondatti 😋</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;}
+
+body{
+height:100vh;
+background:linear-gradient(135deg,#ffe6eb,#fff5f7);
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+
+/* 💖 Card */
+.card{
+width:100%;
+max-width:420px;
+background:white;
+border-radius:24px;
+padding:24px;
+text-align:center;
+box-shadow:0 10px 40px rgba(255,105,135,0.25);
+animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;}
+}
+
+h1{color:#ff4d6d;margin-bottom:10px;}
+.subtitle{color:#777;margin-bottom:15px;}
+
+.image-box img{
+width:100%;
+border-radius:15px;
+margin-bottom:15px;
+}
+
+/* timer */
+.timer{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+margin-bottom:15px;
+}
+
+.box{
+background:#fff0f5;
+padding:10px;
+border-radius:12px;
+}
+
+.box span{
+font-size:1.3rem;
+font-weight:bold;
+color:#ff4d6d;
+}
+
+/* button */
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:15px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+}
+
+/* ❤️ hearts */
+.heart{
+position:fixed;
+bottom:-10px;
+animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);}
+100%{transform:translateY(-100vh);}
+}
+
+/* 🎵 popup */
+#musicPopup{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.6);
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:999;
+}
+
+.popup-box{
+background:white;
+padding:20px;
+border-radius:20px;
+text-align:center;
+width:85%;
+max-width:320px;
+}
+
+.popup-box button{
+margin:5px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 POPUP -->
+<div id="musicPopup">
+  <div class="popup-box">
+    <h3>💖 paatu kete pakuraya😋</h3>
+    <p>podatta?? 🎵</p>
+    <button onclick="startMusic(true)">podunga🥰</button>
+    <button onclick="startMusic(false)">vena🙁</button>
+  </div>
+</div>
+
+<!-- 💖 MAIN CARD -->
+<div class="card">
+<h1>propose panni evlo naal achu nuh theriyumaa dii? 😭💕</h1>
+<p class="subtitle"> DAYS  HOURS  MINUTES  SECONDS</p>
+
+<div class="image-box">
+<img src="">
+</div>
+
+<div class="timer">
+<div class="box"><span id="days">0</span></div>
+<div class="box"><span id="hours">0</span></div>
+<div class="box"><span id="minutes">0</span></div>
+<div class="box"><span id="seconds">0</span></div>
+</div>
+
+<button onclick="go()">NEXT 😋</button>
+</div>
+
+<audio id="bgMusic" src="song.mp3"></audio>
+
+<script>
+// ⏱ TIMER
+const startDate=new Date("Augest 9, 2025 03:59:00").getTime();
+function updateTimer(){
+const now=new Date().getTime();
+const diff=now-startDate;
+days.innerText=Math.floor(diff/(1000*60*60*24));
+hours.innerText=Math.floor((diff/(1000*60*60))%24);
+minutes.innerText=Math.floor((diff/(1000*60))%60);
+seconds.innerText=Math.floor((diff/1000)%60);
+}
+setInterval(updateTimer,1000);
+updateTimer();
+
+// 🎵 popup
+function startMusic(play){
+document.getElementById("musicPopup").style.display="none";
+if(play){
+document.getElementById("bgMusic").play();
+}
+}
+
+// ❤️ hearts
+function createHeart(){
+const h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+}
+setInterval(createHeart,500);
+
+// 💌 redirect
+function go(){
+gsap.to("body",{opacity:0,duration:1,onComplete:()=>{
+window.location.href="page2.html";
+}});
+}
+</script>
+
+</body>
+</html>
